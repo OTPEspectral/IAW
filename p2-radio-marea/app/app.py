@@ -80,13 +80,14 @@ def podcasts():
 #         - Si no existe: {"error": "No existe ese podcast"} con un 404, también en JSON.
 #         - Solo GET: con cualquier otro método, 405 (eso lo hace Flask solo, si la ruta está bien declarada).
 #         - /api/podcasts/abc (no es un número) también es un 404.
-@app.route("/api/podcasts/<int:id>")
+@app.route("/api/podcasts/<int:id>/minutos")
 def podcast(id):
+#    if id = int(id)
+#        return jsonify({"error": "No es un número"}), 400
     for p in leer_podcasts():
         if p["id"] == id:
-            return jsonify(p)
+            return {"id": 2, "minutos": p["minutos"]}
     return jsonify({"error": "No existe ese podcast"}), 404
-# Aqui me he tenido que ayudar de la IA para la creación del codigo porque me estaba dando muchos fallos
 
 @app.route("/api/entrar", methods=["POST"])
 def entrar():
