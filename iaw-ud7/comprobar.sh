@@ -89,7 +89,7 @@ usuarios() {       # un solo administrador (y no se llama admin) y «redaccion»
     [ "$(wp user get redaccion --field=roles)" = editor ]
 }
 editor_off() {     # sin editor de ficheros en el escritorio, y wp-config.php no lo puede escribir cualquiera
-    [ "$(wp config get DISALLOW_FILE_EDIT)" = 1 ] || return 1
+    case "$(wp config get DISALLOW_FILE_EDIT)" in 1|true) ;; *) return 1;; esac   # WP-CLI 2 escribe 1; WP-CLI 3, true
     local m; m=$(stat -c %a www/gaceta/wp-config.php); [ $(( 8#$m & 8#022 )) = 0 ]
 }
 xmlrpc() {         # xmlrpc.php cerrado en Nginx
